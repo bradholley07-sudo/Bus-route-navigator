@@ -32,9 +32,10 @@ const path = require("path");
           window.__leafletLines.push(layer);
           return layer;
         },
-        marker(coords) {
+        marker(coords, options = {}) {
           const layer = makeLayer();
           layer.coords = coords;
+          layer.options = { ...options, icon: options.icon ?? null };
           window.__leafletMarkers.push(layer);
           return layer;
         },
