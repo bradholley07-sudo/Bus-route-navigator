@@ -22,7 +22,9 @@ const path = require("path");
             remove() {},
             invalidateSize() {},
             fitBounds() {},
-            setView() {}
+            setView() {},
+            getCenter() { return { lat: 33.5, lng: -86.8 }; },
+            getZoom() { return 13; }
           };
         },
         tileLayer() { return makeLayer(); },
@@ -32,9 +34,10 @@ const path = require("path");
           window.__leafletLines.push(layer);
           return layer;
         },
-        marker(coords) {
+        marker(coords, options = {}) {
           const layer = makeLayer();
           layer.coords = coords;
+          layer.options = { ...options, icon: options.icon ?? null };
           window.__leafletMarkers.push(layer);
           return layer;
         },
