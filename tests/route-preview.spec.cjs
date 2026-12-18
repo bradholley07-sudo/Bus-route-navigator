@@ -22,7 +22,9 @@ const path = require("path");
             remove() {},
             invalidateSize() {},
             fitBounds() {},
-            setView() {}
+            setView() {},
+            getCenter() { return { lat: 33.5, lng: -86.8 }; },
+            getZoom() { return 13; }
           };
         },
         tileLayer() { return makeLayer(); },
