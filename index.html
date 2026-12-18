@@ -188,6 +188,7 @@ function populateRegularRoutes(){
 }
 function toggleRouteDiagnostics(){previewDiagnosticsOn=!previewDiagnosticsOn;previewSelectedRoute(previewRole,true)}
 function previewSelectedRoute(role,keepDiagnostics=false){
+ previewPinEditMode=false;
  previewRole=role;
  const routeChoice=role==="regular"?document.getElementById("regularRouteChoice"):document.getElementById("routeSelect");
  const id=Number(routeChoice?.value);
